@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" type="text/css" href="style.css">
+  <link rel="stylesheet" type="text/css" href="projects.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;900&display=swap" rel="stylesheet">
+  <title>Projets - Personal Portfolio Website</title>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="logo">folio<b>.</b></div>
+      <ul class="navItems">
+        <li><a href="index.html">home</a></li>
+        <li><a href="about.html">about</a></li>
+        <li><a href="skills.html">skills</a></li>
+        <li><a href="projects.html">projets</a></li>
+        <li><a href="#">blog</a></li>
+      </ul>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+      <div class="links">
+        <a href="https://www.linkedin.com/in/diane-tchuisseu/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="#" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Twitter" title="Twitter"><i class="fab fa-twitter"></i></a>
+      </div>
+    </nav>
+
+    <div class="projects-wrapper">
+      <span class="topline">Mes réalisations</span>
+      <h2 class="projects-title">Projets</h2>
+      <p class="projects-intro">Une sélection de projets sur lesquels j'ai travaillé, entre ingénierie de données et outils interactifs.</p>
+
+      <div class="projects-grid">
+
+        <!-- Projet 1 : Analyse boursière (réel, page fonctionnelle) -->
+        <a class="project-card" href="bourse.html">
+          <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+          <div class="project-body">
+            <h3>Analyse Boursière Quantitative</h3>
+            <p>Outil interactif qui interroge une vraie API de marché pour afficher le cours, le graphique historique et des indicateurs quantitatifs (rendement, volatilité) d'une action.</p>
+            <div class="project-tags">
+              <span>JavaScript</span>
+              <span>API REST</span>
+              <span>Chart.js</span>
+              <span>Data Viz</span>
+            </div>
+          </div>
+          <span class="project-cta">Voir le projet <i class="fas fa-arrow-right"></i></span>
+        </a>
+
+        <!-- Projet 2 : à compléter -->
+        <a class="project-card project-card--placeholder" href="#">
+          <span class="placeholder-badge">à venir</span>
+          <div class="project-icon"><i class="fas fa-database"></i></div>
+          <div class="project-body">
+            <h3>Pipeline de Données ETL</h3>
+            <p>Remplace ce texte par la description de ton projet : contexte, ce que tu as construit, les résultats obtenus.</p>
+            <div class="project-tags">
+              <span>Python</span>
+              <span>BigQuery</span>
+              <span>Airflow</span>
+            </div>
+          </div>
+          <span class="project-cta">Voir le projet <i class="fas fa-arrow-right"></i></span>
+        </a>
+
+        <!-- Projet 3 : à compléter -->
+        <a class="project-card project-card--placeholder" href="#">
+          <span class="placeholder-badge">à venir</span>
+          <div class="project-icon"><i class="fas fa-chart-pie"></i></div>
+          <div class="project-body">
+            <h3>Dashboard Analytics</h3>
+            <p>Remplace ce texte par la description de ton projet : contexte, ce que tu as construit, les résultats obtenus.</p>
+            <div class="project-tags">
+              <span>Looker</span>
+              <span>SQL</span>
+              <span>Dataform</span>
+            </div>
+          </div>
+          <span class="project-cta">Voir le projet <i class="fas fa-arrow-right"></i></span>
+        </a>
+
+      </div>
+    </div>
+  </div>
+</body>
+</html>
