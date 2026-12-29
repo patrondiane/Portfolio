@@ -151,3 +151,14 @@ body {
         font-size: 2.2em;
     }
 }
+
+.project-links {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+a.project-cta {
+    text-decoration: none;
+}
