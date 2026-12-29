@@ -274,7 +274,6 @@ h1 .multiText { color: var(--violet); background: linear-gradient(90deg, var(--v
       <li><a href="#about">about</a></li>
       <li><a href="#skills">skills</a></li>
       <li><a href="#projects">projets</a></li>
-      <li><a href="#bourse">bourse</a></li>
     </ul>
     <div class="links">
       <a href="https://www.linkedin.com/in/diane-tchuisseu/" target="_blank"><i class="fab fa-linkedin"></i></a>
@@ -322,17 +321,6 @@ h1 .multiText { color: var(--violet); background: linear-gradient(90deg, var(--v
           <p>Java, JavaScript et automatisation pour construire des solutions fiables de bout en bout.</p>
         </div>
       </div>
-    </div>
-
-    <div class="spotlight">
-      <a class="spotlight-card reveal" href="#bourse">
-        <div class="spotlight-text">
-          <span class="spotlight-tag">Projet phare</span>
-          <h3>Analyse Boursière Quantitative</h3>
-          <p>Un outil interactif connecté à une vraie API de marché : cours en direct, graphique historique et indicateurs quantitatifs.</p>
-        </div>
-        <span class="spotlight-cta">Découvrir <i class="fas fa-arrow-right"></i></span>
-      </a>
     </div>
   </section>
 
@@ -422,22 +410,6 @@ h1 .multiText { color: var(--violet); background: linear-gradient(90deg, var(--v
       <p class="projects-intro">Une sélection de projets sur lesquels j'ai travaillé, entre ingénierie de données et outils interactifs.</p>
 
       <div class="projects-grid">
-        <!-- Projet 1 : Analyse boursière (réel, page fonctionnelle) -->
-        <div class="project-card">
-          <div class="project-icon"><i class="fas fa-chart-line"></i></div>
-          <div class="project-body">
-            <h3>Analyse Boursière Quantitative</h3>
-            <p>Outil interactif qui interroge une vraie API de marché pour afficher le cours, le graphique historique et des indicateurs quantitatifs (rendement, volatilité) d'une action.</p>
-            <div class="project-tags">
-              <span>JavaScript</span>
-              <span>API REST</span>
-              <span>Chart.js</span>
-              <span>Data Viz</span>
-            </div>
-          </div>
-          <span class="project-links"><a class="project-cta" href="#bourse">Voir la démo <i class="fas fa-arrow-right"></i></a><a class="project-cta" href="https://github.com/patrondiane/Portfolio" target="_blank" rel="noopener noreferrer">Code source <i class="fas fa-arrow-right"></i></a></span>
-        </div>
-
         <div class="project-card">
           <div class="project-icon"><i class="fas fa-pills"></i></div>
           <div class="project-body">
@@ -468,124 +440,6 @@ h1 .multiText { color: var(--violet); background: linear-gradient(90deg, var(--v
           <div class="project-links"><a class="project-cta" href="https://talentyah.com" target="_blank" rel="noopener noreferrer">Voir le site <i class="fas fa-arrow-right"></i></a><a class="project-cta" href="https://github.com/patrondiane/talentyah-website" target="_blank" rel="noopener noreferrer">Code source <i class="fas fa-arrow-right"></i></a></div>
         </div>
 
-        <div class="project-card">
-          <div class="project-icon"><i class="fas fa-book-open"></i></div>
-          <div class="project-body">
-            <h3>Parole &amp; Paix</h3>
-            <p>Chatbot biblique qui propose des versets adaptés à l'émotion exprimée.</p>
-            <div class="project-tags"><span>Python</span><span>Streamlit</span><span>JavaScript</span></div>
-          </div>
-          <div class="project-links"><a class="project-cta" href="https://github.com/patrondiane/bible-chatbot" target="_blank" rel="noopener noreferrer">Code source <i class="fas fa-arrow-right"></i></a></div>
-        </div>
-
-        <div class="project-card">
-          <div class="project-icon"><i class="fas fa-shopping-bag"></i></div>
-          <div class="project-body">
-            <h3>AsuzaBoutiques</h3>
-            <p>Vitrine de boutique de mode avec fiches produits, panier et page d'administration.</p>
-            <div class="project-tags"><span>HTML</span><span>Tailwind CSS</span><span>JavaScript</span></div>
-          </div>
-          <div class="project-links"><a class="project-cta" href="https://github.com/patrondiane/MonApp" target="_blank" rel="noopener noreferrer">Code source <i class="fas fa-arrow-right"></i></a></div>
-        </div>
-
-        <div class="project-card">
-          <div class="project-icon"><i class="fas fa-coins"></i></div>
-          <div class="project-body">
-            <h3>Convertisseur de devises</h3>
-            <p>Petite application web de conversion de monnaies.</p>
-            <div class="project-tags"><span>Vue.js</span></div>
-          </div>
-          <div class="project-links"><a class="project-cta" href="https://github.com/patrondiane/VueJs" target="_blank" rel="noopener noreferrer">Code source <i class="fas fa-arrow-right"></i></a></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= BOURSE ================= -->
-  <section id="bourse">
-    <div class="bourse-wrapper">
-      <a class="back-link" href="#projects"><i class="fas fa-arrow-left"></i> retour aux projets</a>
-      <span class="topline">Projet</span>
-      <h2 class="bourse-title">Analyse Boursière Quantitative</h2>
-      <p class="bourse-intro">Entre un ticker boursier, l'outil interroge une vraie API de marché (<a href="https://twelvedata.com" target="_blank">Twelve Data</a>) et calcule pour toi le rendement, la volatilité et l'évolution du cours.</p>
-
-      <div class="ticker-marquee" aria-hidden="true">
-        <div class="ticker-track">
-          <span>AAPL</span><span>MSFT</span><span>GOOGL</span><span>AMZN</span><span>TSLA</span><span>NVDA</span><span>META</span>
-          <span>AAPL</span><span>MSFT</span><span>GOOGL</span><span>AMZN</span><span>TSLA</span><span>NVDA</span><span>META</span>
-        </div>
-      </div>
-
-      <div class="bourse-panel reveal">
-        <form id="analyzeForm" class="bourse-form">
-          <div class="field">
-            <label for="userName">Ton prénom</label>
-            <input type="text" id="userName" placeholder="ex: Diane" required>
-          </div>
-          <div class="field">
-            <label for="ticker">Ticker de l'action</label>
-            <input type="text" id="ticker" placeholder="ex: AAPL, MSFT, TSLA" required>
-          </div>
-          <div class="field">
-            <label for="period">Période analysée</label>
-            <select id="period">
-              <option value="22">1 mois</option>
-              <option value="66" selected>3 mois</option>
-              <option value="130">6 mois</option>
-              <option value="252">1 an</option>
-            </select>
-          </div>
-          <div class="field field--key">
-            <label for="apiKey">Clé API Twelve Data
-              <a href="https://twelvedata.com/apikey" target="_blank" class="key-help">obtenir une clé gratuite <i class="fas fa-external-link-alt"></i></a>
-            </label>
-            <input type="password" id="apiKey" placeholder="Colle ta clé API ici" required>
-            <small class="key-note">Ta clé n'est jamais envoyée nulle part ailleurs qu'à l'API Twelve Data, directement depuis ton navigateur.</small>
-          </div>
-          <button type="submit" class="analyze-btn">Analyser <i class="fas fa-chart-line"></i></button>
-        </form>
-      </div>
-
-      <div id="loadingState" class="state-box hidden">
-        <div class="spinner"></div>
-        <p>Récupération des données de marché...</p>
-      </div>
-
-      <div id="errorState" class="state-box error-box hidden">
-        <i class="fas fa-triangle-exclamation"></i>
-        <p id="errorMessage">Une erreur est survenue.</p>
-      </div>
-
-      <div id="results" class="results hidden">
-        <h3 id="greeting" class="greeting"></h3>
-        <div class="price-row">
-          <div class="price-current">
-            <span id="priceValue" class="price-value"></span>
-            <span id="priceChange" class="price-change"></span>
-          </div>
-          <span id="tickerName" class="ticker-name"></span>
-        </div>
-        <div class="chart-card">
-          <canvas id="priceChart" height="110"></canvas>
-        </div>
-        <div class="stats-grid">
-          <div class="stat-card">
-            <span class="stat-label">Rendement sur la période</span>
-            <span id="statTotalReturn" class="stat-value"></span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Rendement moyen quotidien</span>
-            <span id="statAvgReturn" class="stat-value"></span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Volatilité annualisée</span>
-            <span id="statVolatility" class="stat-value"></span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Plus haut / Plus bas</span>
-            <span id="statMinMax" class="stat-value"></span>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -603,7 +457,6 @@ h1 .multiText { color: var(--violet); background: linear-gradient(90deg, var(--v
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
   <script>
     // ---------- Typing effect ----------
     var typingEffect = new Typed(".multiText", {
@@ -632,154 +485,6 @@ h1 .multiText { color: var(--violet); background: linear-gradient(90deg, var(--v
       }, { threshold: 0.15 });
       items.forEach(el => observer.observe(el));
     });
-
-    // ---------- Analyse Boursière Quantitative ----------
-    // Utilise l'API gratuite Twelve Data (https://twelvedata.com) directement depuis le navigateur.
-    const form = document.getElementById("analyzeForm");
-    const loadingState = document.getElementById("loadingState");
-    const errorState = document.getElementById("errorState");
-    const errorMessage = document.getElementById("errorMessage");
-    const results = document.getElementById("results");
-    let priceChartInstance = null;
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const name = document.getElementById("userName").value.trim();
-      const ticker = document.getElementById("ticker").value.trim().toUpperCase();
-      const period = document.getElementById("period").value;
-      const apiKey = document.getElementById("apiKey").value.trim();
-      if (!name || !ticker || !apiKey) return;
-
-      showLoading();
-      try {
-        const [quote, series] = await Promise.all([
-          fetchQuote(ticker, apiKey),
-          fetchTimeSeries(ticker, apiKey, period)
-        ]);
-        const stats = computeStats(series);
-        renderResults({ name, ticker, quote, series, stats });
-      } catch (err) {
-        showError(err.message || "Impossible de récupérer les données. Vérifie le ticker et ta clé API.");
-      }
-    });
-
-    async function fetchQuote(ticker, apiKey) {
-      const url = `https://api.twelvedata.com/quote?symbol=${encodeURIComponent(ticker)}&apikey=${encodeURIComponent(apiKey)}`;
-      const res = await fetch(url);
-      const data = await res.json();
-      if (data.status === "error" || data.code) {
-        throw new Error(data.message || "Ticker introuvable ou clé API invalide.");
-      }
-      return data;
-    }
-
-    async function fetchTimeSeries(ticker, apiKey, outputsize) {
-      const url = `https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(ticker)}&interval=1day&outputsize=${outputsize}&apikey=${encodeURIComponent(apiKey)}`;
-      const res = await fetch(url);
-      const data = await res.json();
-      if (data.status === "error" || !data.values) {
-        throw new Error(data.message || "Impossible de récupérer l'historique des prix.");
-      }
-      return data.values.slice().reverse().map(v => ({
-        date: v.datetime,
-        close: parseFloat(v.close),
-        high: parseFloat(v.high),
-        low: parseFloat(v.low)
-      }));
-    }
-
-    function computeStats(series) {
-      const closes = series.map(v => v.close);
-      const first = closes[0];
-      const last = closes[closes.length - 1];
-      const dailyReturns = [];
-      for (let i = 1; i < closes.length; i++) {
-        dailyReturns.push((closes[i] - closes[i - 1]) / closes[i - 1]);
-      }
-      const avgDailyReturn = dailyReturns.reduce((a, b) => a + b, 0) / dailyReturns.length;
-      const variance = dailyReturns.reduce((sum, r) => sum + Math.pow(r - avgDailyReturn, 2), 0) / dailyReturns.length;
-      const dailyVolatility = Math.sqrt(variance);
-      const annualizedVolatility = dailyVolatility * Math.sqrt(252);
-      const totalReturn = (last - first) / first;
-      let maxPoint = series[0];
-      let minPoint = series[0];
-      series.forEach(v => {
-        if (v.high > maxPoint.high) maxPoint = v;
-        if (v.low < minPoint.low) minPoint = v;
-      });
-      return { totalReturn, avgDailyReturn, annualizedVolatility, maxPoint, minPoint };
-    }
-
-    function renderResults({ name, ticker, quote, series, stats }) {
-      document.getElementById("greeting").textContent = `Bonjour ${name}, voici l'analyse de ${ticker}`;
-      const price = parseFloat(quote.close);
-      const change = parseFloat(quote.percent_change);
-      const priceValueEl = document.getElementById("priceValue");
-      const priceChangeEl = document.getElementById("priceChange");
-      priceValueEl.textContent = formatCurrency(price);
-      priceChangeEl.textContent = `${change >= 0 ? "+" : ""}${change.toFixed(2)}% aujourd'hui`;
-      priceChangeEl.className = "price-change " + (change >= 0 ? "positive" : "negative");
-      document.getElementById("tickerName").textContent = quote.name ? `${quote.name} (${quote.symbol})` : quote.symbol;
-      document.getElementById("statTotalReturn").textContent = formatPercent(stats.totalReturn);
-      document.getElementById("statTotalReturn").style.color = stats.totalReturn >= 0 ? "#34d399" : "#fb7185";
-      document.getElementById("statAvgReturn").textContent = formatPercent(stats.avgDailyReturn);
-      document.getElementById("statVolatility").textContent = formatPercent(stats.annualizedVolatility);
-      document.getElementById("statMinMax").textContent = `${formatCurrency(stats.maxPoint.high)} / ${formatCurrency(stats.minPoint.low)}`;
-      renderChart(series, ticker);
-      loadingState.classList.add("hidden");
-      errorState.classList.add("hidden");
-      results.classList.remove("hidden");
-    }
-
-    function renderChart(series, ticker) {
-      const ctx = document.getElementById("priceChart").getContext("2d");
-      const labels = series.map(v => v.date);
-      const data = series.map(v => v.close);
-      if (priceChartInstance) priceChartInstance.destroy();
-      priceChartInstance = new Chart(ctx, {
-        type: "line",
-        data: {
-          labels,
-          datasets: [{
-            label: `Cours de clôture — ${ticker}`,
-            data,
-            borderColor: "#2dd4bf",
-            backgroundColor: "rgba(139, 92, 246, 0.12)",
-            borderWidth: 2,
-            pointRadius: 0,
-            fill: true,
-            tension: 0.25
-          }]
-        },
-        options: {
-          responsive: true,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { ticks: { maxTicksLimit: 8, color: "#9497b5", font: { family: "'JetBrains Mono', monospace", size: 10 } }, grid: { display: false } },
-            y: { ticks: { color: "#9497b5", font: { family: "'JetBrains Mono', monospace", size: 10 } }, grid: { color: "rgba(241, 240, 247, 0.06)" } }
-          }
-        }
-      });
-    }
-
-    function formatCurrency(value) {
-      return new Intl.NumberFormat("fr-FR", { style: "currency", currency: "USD" }).format(value);
-    }
-    function formatPercent(value) {
-      const pct = value * 100;
-      return `${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%`;
-    }
-    function showLoading() {
-      errorState.classList.add("hidden");
-      results.classList.add("hidden");
-      loadingState.classList.remove("hidden");
-    }
-    function showError(message) {
-      loadingState.classList.add("hidden");
-      results.classList.add("hidden");
-      errorMessage.textContent = message;
-      errorState.classList.remove("hidden");
-    }
   </script>
 </body>
 </html>
