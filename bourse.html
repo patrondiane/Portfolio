@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" type="text/css" href="style.css">
+  <link rel="stylesheet" type="text/css" href="bourse.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;900&display=swap" rel="stylesheet">
+  <title>Analyse Boursière Quantitative - Personal Portfolio Website</title>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="logo">folio<b>.</b></div>
+      <ul class="navItems">
+        <li><a href="index.html">home</a></li>
+        <li><a href="about.html">about</a></li>
+        <li><a href="skills.html">skills</a></li>
+        <li><a href="projects.html">projets</a></li>
+        <li><a href="#">blog</a></li>
+      </ul>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+      <div class="links">
+        <a href="https://www.linkedin.com/in/diane-tchuisseu/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+      </div>
+    </nav>
+
+    <div class="bourse-wrapper">
+      <a class="back-link" href="projects.html"><i class="fas fa-arrow-left"></i> retour aux projets</a>
+      <span class="topline">Projet</span>
+      <h2 class="bourse-title">Analyse Boursière Quantitative</h2>
+      <p class="bourse-intro">Entre un ticker boursier, l'outil interroge une vraie API de marché (<a href="https://twelvedata.com" target="_blank" rel="noopener noreferrer">Twelve Data</a>) et calcule pour toi le rendement, la volatilité et l'évolution du cours.</p>
+
+      <div class="bourse-panel">
+        <form id="analyzeForm" class="bourse-form">
+          <div class="field">
+            <label for="userName">Ton prénom</label>
+            <input type="text" id="userName" placeholder="ex: Diane" required>
+          </div>
+          <div class="field">
+            <label for="ticker">Ticker de l'action</label>
+            <input type="text" id="ticker" placeholder="ex: AAPL, MSFT, TSLA" required>
+          </div>
+          <div class="field">
+            <label for="period">Période analysée</label>
+            <select id="period">
+              <option value="22">1 mois</option>
+              <option value="66" selected>3 mois</option>
+              <option value="130">6 mois</option>
+              <option value="252">1 an</option>
+            </select>
+          </div>
+          <div class="field field--key">
+            <label for="apiKey">Clé API Twelve Data
+              <a href="https://twelvedata.com/apikey" target="_blank" rel="noopener noreferrer" class="key-help">obtenir une clé gratuite <i class="fas fa-external-link-alt"></i></a>
+            </label>
+            <input type="password" id="apiKey" placeholder="Colle ta clé API ici" required>
+            <small class="key-note">Ta clé n'est jamais envoyée nulle part ailleurs qu'à l'API Twelve Data, directement depuis ton navigateur.</small>
+          </div>
+          <button type="submit" class="analyze-btn">Analyser <i class="fas fa-chart-line"></i></button>
+        </form>
+      </div>
+
+      <div id="loadingState" class="state-box hidden">
+        <div class="spinner"></div>
+        <p>Récupération des données de marché...</p>
+      </div>
+
+      <div id="errorState" class="state-box error-box hidden">
+        <i class="fas fa-triangle-exclamation"></i>
+        <p id="errorMessage">Une erreur est survenue.</p>
+      </div>
+
+      <div id="results" class="results hidden">
+        <h3 id="greeting" class="greeting"></h3>
+
+        <div class="price-row">
+          <div class="price-current">
+            <span id="priceValue" class="price-value"></span>
+            <span id="priceChange" class="price-change"></span>
+          </div>
+          <span id="tickerName" class="ticker-name"></span>
+        </div>
+
+        <div class="chart-card">
+          <canvas id="priceChart" height="110"></canvas>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Rendement sur la période</span>
+            <span id="statTotalReturn" class="stat-value"></span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Rendement moyen quotidien</span>
+            <span id="statAvgReturn" class="stat-value"></span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Volatilité annualisée</span>
+            <span id="statVolatility" class="stat-value"></span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Plus haut / Plus bas</span>
+            <span id="statMinMax" class="stat-value"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+  <script src="bourse.js"></script>
+</body>
+</html>

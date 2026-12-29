@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diane Tchuisseu — Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+
+<style>
+/* =========================================================
+   Design tokens — "Data Pipeline" system
+   ========================================================= */
+:root {
+    --bg: #0f1024;
+    --bg-elevated: #171933;
+    --bg-elevated-2: #1e2143;
+    --border: rgba(241, 240, 247, 0.09);
+    --border-strong: rgba(241, 240, 247, 0.16);
+    --text: #f2f1f8;
+    --text-muted: #9497b5;
+    --violet: #8b5cf6;
+    --violet-soft: rgba(139, 92, 246, 0.14);
+    --cyan: #2dd4bf;
+    --cyan-soft: rgba(45, 212, 191, 0.14);
+    --positive: #34d399;
+    --negative: #fb7185;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--border) 1px, transparent 1px);
+    background-size: 26px 26px;
+    color: var(--text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+a { color: inherit; }
+::selection { background: var(--violet-soft); color: var(--text); }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+section[id] { scroll-margin-top: 90px; }
+
+/* ---------- Ambient gradient orbs (fixed behind everything) ---------- */
+.orb-field { position: fixed; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+.orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.35; }
+.orb-violet { width: 480px; height: 480px; background: var(--violet); top: -160px; right: -100px; animation: float-a 16s ease-in-out infinite alternate; }
+.orb-cyan { width: 360px; height: 360px; background: var(--cyan); bottom: -140px; left: -100px; opacity: 0.22; animation: float-b 18s ease-in-out infinite alternate; }
+@keyframes float-a { to { transform: translate(-40px, 40px) scale(1.08); } }
+@keyframes float-b { to { transform: translate(30px, -30px) scale(1.05); } }
+@media (prefers-reduced-motion: reduce) { .orb-violet, .orb-cyan { animation: none; } html { scroll-behavior: auto; } }
+
+/* ---------- Navigation ---------- */
+nav {
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 1200px; margin: 0 auto; padding: 22px 5%;
+    position: sticky; top: 0; z-index: 111;
+    background: rgba(15, 16, 36, 0.75); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+.logo { font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: 1px; text-decoration: none; text-transform: lowercase; display: flex; align-items: center; }
+.logo b { color: var(--cyan); font-size: 30px; margin-left: 2px; }
+.navItems { display: flex; list-style: none; gap: 34px; }
+.navItems li a {
+    font-family: var(--font-mono); font-size: 13px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--text-muted); text-decoration: none; position: relative; padding-bottom: 4px; transition: color 0.2s ease;
+}
+.navItems li a::after { content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--cyan); transition: width 0.25s ease; }
+.navItems li a:hover, .navItems li a.active { color: var(--text); }
+.navItems li a:hover::after, .navItems li a.active::after { width: 100%; }
+.links { display: flex; gap: 16px; }
+.links a {
+    font-size: 17px; color: var(--text-muted); text-decoration: none; width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+    transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.links a:hover { color: var(--cyan); border-color: var(--cyan); transform: translateY(-2px); }
+@media (max-width: 760px) { .navItems { display: none; } }
+
+/* ---------- Buttons ---------- */
+button, .btn {
+    font-family: var(--font-mono); font-size: 14px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;
+    cursor: pointer; border-radius: 100px; padding: 14px 28px; border: 1.5px solid transparent;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.btns button:first-child, .btn-primary { background: var(--violet); color: #fff; box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35); }
+.btns button:first-child:hover, .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(139, 92, 246, 0.45); }
+.btns button:last-child, .btn-outline { background: transparent; color: var(--text); border-color: var(--border-strong); }
+.btns button:last-child:hover, .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-3px); }
+
+/* ---------- Hero ---------- */
+.wrapper {
+    display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto;
+    min-height: calc(100vh - 87px); padding: 40px 5% 60px; gap: 40px; flex-wrap: wrap; position: relative; z-index: 1;
+}
+.cols0 { flex: 1 1 480px; }
+.cols1 { flex: 1 1 320px; display: flex; justify-content: center; }
+.topline { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--cyan); margin-bottom: 18px; }
+.topline::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 4px var(--cyan-soft); }
+h1 { font-family: var(--font-display); font-size: clamp(2.6em, 6vw, 4.6em); font-weight: 700; line-height: 1.05; }
+h1 .multiText { color: var(--violet); background: linear-gradient(90deg, var(--violet), var(--cyan)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.wrapper > .cols0 > p { font-family: var(--font-mono); font-size: 1.05em; color: var(--text-muted); margin: 18px 0 34px; }
+.btns { display: flex; gap: 16px; flex-wrap: wrap; }
+.imgbox { position: relative; width: 320px; height: 320px; display: flex; align-items: center; justify-content: center; }
+.imgbox::before { content: ''; position: absolute; inset: -14px; border-radius: 50%; background: conic-gradient(from 90deg, var(--violet), var(--cyan), var(--violet)); filter: blur(2px); opacity: 0.55; animation: spin-ring 10s linear infinite; }
+.imgbox::after { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: var(--bg); }
+@keyframes spin-ring { to { transform: rotate(360deg); } }
+.imgbox img { position: relative; z-index: 2; width: 88%; height: 88%; object-fit: cover; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) { .imgbox::before { animation: none; } }
+
+/* ---------- Scroll reveal ---------- */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+/* ---------- "What I do" ---------- */
+.focus-section { max-width: 1200px; margin: 0 auto; padding: 20px 5% 100px; position: relative; z-index: 1; }
+.focus-eyebrow { font-family: var(--font-mono); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--cyan); margin-bottom: 16px; display: block; }
+.focus-heading { font-family: var(--font-display); font-size: clamp(1.6em, 3.2vw, 2.3em); font-weight: 700; margin-bottom: 40px; max-width: 620px; }
+.focus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+.focus-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 14px; padding: 28px; transition: transform 0.25s ease, border-color 0.25s ease; }
+.focus-card:hover { transform: translateY(-5px); border-color: var(--violet); }
+.focus-card i { font-size: 22px; color: var(--cyan); margin-bottom: 16px; display: block; }
+.focus-card h3 { font-family: var(--font-display); font-size: 1.15em; margin-bottom: 8px; }
+.focus-card p { font-size: 0.92em; color: var(--text-muted); line-height: 1.6; width: 100%; }
+
+/* ---------- Featured project spotlight ---------- */
+.spotlight { max-width: 1200px; margin: 0 auto 100px; padding: 0 5%; position: relative; z-index: 1; }
+.spotlight-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap;
+    background: linear-gradient(135deg, var(--bg-elevated), var(--bg-elevated-2)); border: 1px solid var(--border);
+    border-radius: 18px; padding: 40px; text-decoration: none; position: relative; overflow: hidden;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.spotlight-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at top right, var(--violet-soft), transparent 60%); pointer-events: none; }
+.spotlight-card:hover { transform: translateY(-4px); border-color: var(--cyan); }
+.spotlight-text { max-width: 560px; position: relative; }
+.spotlight-tag { font-family: var(--font-mono); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--cyan); margin-bottom: 14px; display: block; }
+.spotlight-text h3 { font-family: var(--font-display); font-size: 1.7em; margin-bottom: 12px; }
+.spotlight-text p { color: var(--text-muted); line-height: 1.7; width: 100%; }
+.spotlight-cta {
+    position: relative; flex-shrink: 0; font-family: var(--font-mono); font-size: 0.85em; text-transform: uppercase;
+    letter-spacing: 0.5px; font-weight: 600; color: #fff; background: var(--violet); padding: 14px 26px; border-radius: 100px;
+    display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+}
+
+/* ---------- About ---------- */
+.about-wrapper {
+    display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto;
+    min-height: calc(100vh - 87px); padding: 40px 5% 60px; gap: 60px; flex-wrap: wrap; position: relative; z-index: 1;
+}
+.about-wrapper h2 { font-family: var(--font-display); font-size: clamp(2em, 4vw, 3em); font-weight: 700; margin-bottom: 22px; }
+.about-wrapper p { font-size: 1.08em; line-height: 1.85; color: var(--text-muted); max-width: 560px; }
+.stack-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.stack-chip { font-family: var(--font-mono); font-size: 0.78em; letter-spacing: 0.3px; padding: 7px 14px; border-radius: 100px; border: 1px solid var(--border-strong); color: var(--text-muted); transition: color 0.2s ease, border-color 0.2s ease; }
+.stack-chip:hover { color: var(--cyan); border-color: var(--cyan); }
+
+/* ---------- Skills / timeline ---------- */
+.skills-wrapper { max-width: 900px; margin: 0 auto; padding: 50px 5% 100px; position: relative; z-index: 1; }
+.skills-wrapper .topline { margin-bottom: 10px; }
+.skills-title { font-family: var(--font-display); font-size: clamp(2em, 4vw, 3em); font-weight: 700; margin-bottom: 50px; }
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before { content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--violet), var(--cyan)); opacity: 0.4; }
+.timeline-event { position: relative; margin-bottom: 34px; }
+.timeline-event::before {
+    content: ''; position: absolute; left: -32px; top: 26px; width: 13px; height: 13px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--cyan); box-shadow: 0 0 0 5px var(--cyan-soft); z-index: 2;
+}
+.text-box { background: var(--bg-elevated); border: 1px solid var(--border); border-left: 3px solid var(--violet); border-radius: 10px; padding: 26px 30px; transition: transform 0.2s ease, border-color 0.2s ease; }
+.timeline-event:hover .text-box { transform: translateX(4px); border-left-color: var(--cyan); }
+.text-box small { display: inline-block; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.5px; color: var(--cyan); background: var(--cyan-soft); padding: 4px 10px; border-radius: 100px; margin-bottom: 14px; }
+.text-box h2 { font-family: var(--font-display); font-size: 1.4em; font-weight: 700; margin-bottom: 4px; }
+.text-box h3 { font-family: var(--font-mono); font-size: 0.85em; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 14px; }
+.text-box p { font-size: 0.98em; line-height: 1.7; color: var(--text-muted); width: 100%; margin-bottom: 10px; }
+.text-box p:last-child { margin-bottom: 0; font-size: 0.85em; }
+.text-box strong { color: var(--text); font-weight: 500; }
+
+/* ---------- Projects ---------- */
+.projects-wrapper { max-width: 1100px; margin: 0 auto; padding: 50px 5% 100px; position: relative; z-index: 1; }
+.projects-title { font-family: var(--font-display); font-size: clamp(2.2em, 5vw, 3.2em); font-weight: 700; margin: 10px 0 18px; }
+.projects-intro { max-width: 620px; color: var(--text-muted); font-size: 1.05em; line-height: 1.7; margin-bottom: 50px; }
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; }
+.project-card { position: relative; display: flex; flex-direction: column; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 14px; padding: 30px; text-decoration: none; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+.project-card:hover { transform: translateY(-6px); border-color: var(--violet); box-shadow: 0 18px 40px rgba(139, 92, 246, 0.22); }
+.project-icon { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--violet), var(--cyan)); color: #10112a; font-size: 20px; margin-bottom: 22px; }
+.project-body h3 { font-family: var(--font-display); font-size: 1.3em; font-weight: 700; margin-bottom: 10px; }
+.project-body p { font-size: 0.95em; line-height: 1.65; width: 100%; color: var(--text-muted); margin-bottom: 20px; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.project-tags span { font-family: var(--font-mono); font-size: 0.72em; letter-spacing: 0.3px; padding: 5px 11px; border-radius: 100px; background: var(--cyan-soft); color: var(--cyan); }
+.project-cta { margin-top: auto; font-family: var(--font-mono); font-size: 0.82em; letter-spacing: 0.5px; text-transform: uppercase; font-weight: 600; color: var(--violet); display: inline-flex; align-items: center; gap: 8px; }
+.project-cta i { transition: transform 0.25s ease; }
+.project-card:hover .project-cta i { transform: translateX(4px); }
+.project-card--placeholder { opacity: 0.7; border-style: dashed; }
+.placeholder-badge { position: absolute; top: 20px; right: 20px; font-family: var(--font-mono); font-size: 0.68em; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); background: rgba(241, 240, 247, 0.06); padding: 4px 10px; border-radius: 100px; }
+
+/* ---------- Bourse (stock tool) ---------- */
+.bourse-wrapper { max-width: 900px; margin: 0 auto; padding: 40px 5% 100px; position: relative; z-index: 1; }
+.back-link { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.82em; color: var(--text-muted); text-decoration: none; margin-bottom: 34px; transition: color 0.2s ease; }
+.back-link:hover { color: var(--cyan); }
+.bourse-title { font-family: var(--font-display); font-size: clamp(1.9em, 4vw, 2.7em); font-weight: 700; margin: 10px 0 16px; }
+.bourse-intro { max-width: 640px; color: var(--text-muted); line-height: 1.7; margin-bottom: 40px; }
+.bourse-intro a { color: var(--cyan); font-weight: 600; text-decoration: none; }
+.bourse-intro a:hover { text-decoration: underline; }
+.ticker-marquee { position: relative; overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 14px 0; margin-bottom: 44px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ticker-track { display: flex; gap: 40px; width: max-content; animation: ticker-scroll 26s linear infinite; }
+.ticker-track span { font-family: var(--font-mono); font-size: 0.85em; letter-spacing: 1px; color: var(--text-muted); white-space: nowrap; }
+.ticker-track span::after { content: '·'; margin-left: 40px; color: var(--border-strong); }
+@keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
+.bourse-panel { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 16px; padding: 34px; margin-bottom: 30px; }
+.bourse-form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field--key { grid-column: 1 / -1; }
+.field label { font-family: var(--font-mono); font-size: 0.8em; letter-spacing: 0.3px; font-weight: 600; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; text-transform: uppercase; }
+.key-help { font-family: var(--font-mono); font-size: 0.95em; font-weight: 600; color: var(--cyan); text-decoration: none; text-transform: none; letter-spacing: 0; }
+.key-help:hover { text-decoration: underline; }
+.field input, .field select { padding: 13px 14px; border-radius: 8px; border: 1.5px solid var(--border-strong); font-family: var(--font-body); font-size: 1em; color: var(--text); background: var(--bg-elevated-2); outline: none; transition: border-color 0.2s ease; }
+.field select option { background: var(--bg-elevated-2); }
+.field input::placeholder { color: var(--text-muted); }
+.field input:focus, .field select:focus { border-color: var(--cyan); }
+.key-note { font-size: 0.75em; color: var(--text-muted); width: 100%; line-height: 1.5; }
+.analyze-btn { grid-column: 1 / -1; background: var(--violet); color: #fff; padding: 15px 20px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-size: 0.95em; box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3); transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
+.analyze-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(139, 92, 246, 0.4); }
+.state-box { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 16px; padding: 44px; text-align: center; margin-bottom: 30px; color: var(--text-muted); }
+.hidden { display: none !important; }
+.spinner { width: 34px; height: 34px; margin: 0 auto 16px; border: 4px solid var(--violet-soft); border-top-color: var(--violet); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.error-box { color: var(--negative); }
+.error-box i { font-size: 1.6em; margin-bottom: 12px; display: block; }
+.results { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 16px; padding: 34px; }
+.greeting { font-family: var(--font-display); font-size: 1.3em; font-weight: 700; margin-bottom: 22px; }
+.price-row { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 26px; }
+.price-value { font-family: var(--font-display); font-size: 2.4em; font-weight: 700; }
+.price-change { font-family: var(--font-mono); font-size: 1em; font-weight: 600; padding: 4px 10px; border-radius: 100px; }
+.price-change.positive { color: var(--positive); background: rgba(52, 211, 153, 0.12); }
+.price-change.negative { color: var(--negative); background: rgba(251, 113, 133, 0.12); }
+.ticker-name { font-family: var(--font-mono); font-size: 0.85em; color: var(--text-muted); }
+.chart-card { background: var(--bg-elevated-2); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 28px; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; }
+.stat-card { display: flex; flex-direction: column; gap: 8px; background: var(--bg-elevated-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+.stat-label { font-family: var(--font-mono); font-size: 0.72em; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.stat-value { font-family: var(--font-display); font-size: 1.2em; font-weight: 700; }
+
+/* ---------- Footer ---------- */
+.site-footer { position: relative; z-index: 1; border-top: 1px solid var(--border); padding: 40px 5%; }
+.footer-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.footer-inner .logo { font-size: 20px; }
+.footer-note { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); letter-spacing: 0.3px; }
+
+@media (max-width: 640px) {
+    .bourse-form { grid-template-columns: 1fr; }
+    .bourse-panel, .results { padding: 24px; }
+}
+</style>
+</head>
+
+<body>
+  <div class="orb-field"><span class="orb orb-violet"></span><span class="orb orb-cyan"></span></div>
+
+  <nav>
+    <a href="#home" class="logo">folio<b>.</b></a>
+    <ul class="navItems">
+      <li><a href="#home">home</a></li>
+      <li><a href="#about">about</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#projects">projets</a></li>
+      <li><a href="#bourse">bourse</a></li>
+    </ul>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/diane-tchuisseu/" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+  </nav>
+
+  <!-- ================= HOME ================= -->
+  <section id="home">
+    <div class="wrapper">
+      <div class="cols cols0">
+        <span class="topline">Available for work</span>
+        <h1>I am <span class="multiText"></span></h1>
+        <p>Data engineer — building pipelines that turn raw data into decisions.</p>
+        <div class="btns">
+          <a href="CV_Diane Tchuisseu_Ingénieur des données (1).pdf" target="_blank"><button>download CV</button></a>
+          <button>hire me</button>
+        </div>
+      </div>
+      <div class="cols cols1">
+        <div class="imgbox">
+          <img src="images/tchuisseu.png" alt="Diane Tchuisseu">
+        </div>
+      </div>
+    </div>
+
+    <div class="focus-section">
+      <span class="focus-eyebrow reveal">Ce que je fais</span>
+      <h2 class="focus-heading reveal">De la donnée brute aux décisions, en passant par des pipelines fiables.</h2>
+      <div class="focus-grid">
+        <div class="focus-card reveal">
+          <i class="fas fa-diagram-project"></i>
+          <h3>Pipelines de données</h3>
+          <p>Conception et maintenance de flux ETL robustes, du scripting Bash aux orchestrateurs.</p>
+        </div>
+        <div class="focus-card reveal">
+          <i class="fas fa-chart-line"></i>
+          <h3>Analytics & Insights</h3>
+          <p>Modélisation de données et restitution via des outils comme BigQuery ou Looker.</p>
+        </div>
+        <div class="focus-card reveal">
+          <i class="fas fa-code"></i>
+          <h3>Développement</h3>
+          <p>Java, JavaScript et automatisation pour construire des solutions fiables de bout en bout.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="spotlight">
+      <a class="spotlight-card reveal" href="#bourse">
+        <div class="spotlight-text">
+          <span class="spotlight-tag">Projet phare</span>
+          <h3>Analyse Boursière Quantitative</h3>
+          <p>Un outil interactif connecté à une vraie API de marché : cours en direct, graphique historique et indicateurs quantitatifs.</p>
+        </div>
+        <span class="spotlight-cta">Découvrir <i class="fas fa-arrow-right"></i></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="about-wrapper">
+      <div class="cols cols0 reveal">
+        <span class="topline">About me</span>
+        <h2>Passionate Data Engineer</h2>
+        <p>Hi there! I'm a passionate data engineer with expertise in designing and optimizing data pipelines. My goal is to transform raw data into valuable insights that drive business decisions and innovation.
+        I have a strong background in data modeling, analytics, and problem-solving. With a keen eye for detail, I'm committed to delivering high-quality solutions for complex data challenges.
+        When I'm not diving into data, you can find me exploring new technologies, contributing to open-source projects, and honing my coding skills.</p>
+        <div class="stack-row">
+          <span class="stack-chip">Java</span>
+          <span class="stack-chip">JavaScript</span>
+          <span class="stack-chip">Linux / Bash</span>
+          <span class="stack-chip">BigQuery</span>
+          <span class="stack-chip">Looker</span>
+          <span class="stack-chip">Dataform</span>
+          <span class="stack-chip">Teradata</span>
+          <span class="stack-chip">GraphQL</span>
+        </div>
+      </div>
+      <div class="cols cols1 reveal">
+        <div class="imgbox">
+          <img src="images/tchuisseu.png" alt="Diane Tchuisseu">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <div class="skills-wrapper">
+      <span class="topline">Parcours</span>
+      <h2 class="skills-title">Expérience</h2>
+
+      <div class="timeline">
+        <div class="timeline-event reveal">
+          <div class="text-box">
+            <small>Novembre 2023 - Maintenant</small>
+            <h2>Consultant Technique Java</h2>
+            <h3>Inetum</h3>
+            <p>Développement et maintenance d'applications JAVA pour des clients divers, garantissant des solutions fiables et performantes.</p>
+            <p><strong>Technos utilisées :</strong> Linux, JasperSoft Studio, MobaXterm, Java</p>
+          </div>
+        </div>
+
+        <div class="timeline-event reveal">
+          <div class="text-box">
+            <small>Février 2023 - Avril 2023</small>
+            <h2>Consultante Data Engineer</h2>
+            <h3>Sogeti</h3>
+            <p>Utilisation du Bash Scripting pour la maintenance des pipelines de données.</p>
+            <p><strong>Technos utilisées :</strong> Linux, Teradata, Control-M</p>
+          </div>
+        </div>
+
+        <div class="timeline-event reveal">
+          <div class="text-box">
+            <small>Avril 2022 - Octobre 2022</small>
+            <h2>Consultante en Master Data Management</h2>
+            <h3>Arhis Business Services</h3>
+            <p>Développements JavaScript des règles métiers réalisés sur une solution CDM.</p>
+            <p><strong>Technos utilisées :</strong> JavaScript, Step Systems, GraphQL</p>
+          </div>
+        </div>
+
+        <div class="timeline-event reveal">
+          <div class="text-box">
+            <small>Mai 2021 - Octobre 2021</small>
+            <h2>Consultante Data Engineer</h2>
+            <h3>Devoteam GCloud</h3>
+            <p>Extraction de données dans diverses sources (Freshdesk, GCP) et optimisation du code.</p>
+            <p><strong>Technos utilisées :</strong> BigQuery, Looker, Dataform</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects">
+    <div class="projects-wrapper">
+      <span class="topline">Mes réalisations</span>
+      <h2 class="projects-title">Projets</h2>
+      <p class="projects-intro">Une sélection de projets sur lesquels j'ai travaillé, entre ingénierie de données et outils interactifs.</p>
+
+      <div class="projects-grid">
+        <a class="project-card reveal" href="#bourse">
+          <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+          <div class="project-body">
+            <h3>Analyse Boursière Quantitative</h3>
+            <p>Outil interactif qui interroge une vraie API de marché pour afficher le cours, le graphique historique et des indicateurs quantitatifs (rendement, volatilité) d'une action.</p>
+            <div class="project-tags">
+              <span>JavaScript</span><span>API REST</span><span>Chart.js</span><span>Data Viz</span>
+            </div>
+          </div>
+          <span class="project-cta">Voir le projet <i class="fas fa-arrow-right"></i></span>
+        </a>
+
+        <a class="project-card project-card--placeholder reveal" href="#">
+          <span class="placeholder-badge">à venir</span>
+          <div class="project-icon"><i class="fas fa-database"></i></div>
+          <div class="project-body">
+            <h3>Pipeline de Données ETL</h3>
+            <p>Remplace ce texte par la description de ton projet : contexte, ce que tu as construit, les résultats obtenus.</p>
+            <div class="project-tags"><span>Python</span><span>BigQuery</span><span>Airflow</span></div>
+          </div>
+          <span class="project-cta">Voir le projet <i class="fas fa-arrow-right"></i></span>
+        </a>
+
+        <a class="project-card project-card--placeholder reveal" href="#">
+          <span class="placeholder-badge">à venir</span>
+          <div class="project-icon"><i class="fas fa-chart-pie"></i></div>
+          <div class="project-body">
+            <h3>Dashboard Analytics</h3>
+            <p>Remplace ce texte par la description de ton projet : contexte, ce que tu as construit, les résultats obtenus.</p>
+            <div class="project-tags"><span>Looker</span><span>SQL</span><span>Dataform</span></div>
+          </div>
+          <span class="project-cta">Voir le projet <i class="fas fa-arrow-right"></i></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BOURSE ================= -->
+  <section id="bourse">
+    <div class="bourse-wrapper">
+      <a class="back-link" href="#projects"><i class="fas fa-arrow-left"></i> retour aux projets</a>
+      <span class="topline">Projet</span>
+      <h2 class="bourse-title">Analyse Boursière Quantitative</h2>
+      <p class="bourse-intro">Entre un ticker boursier, l'outil interroge une vraie API de marché (<a href="https://twelvedata.com" target="_blank">Twelve Data</a>) et calcule pour toi le rendement, la volatilité et l'évolution du cours.</p>
+
+      <div class="ticker-marquee" aria-hidden="true">
+        <div class="ticker-track">
+          <span>AAPL</span><span>MSFT</span><span>GOOGL</span><span>AMZN</span><span>TSLA</span><span>NVDA</span><span>META</span>
+          <span>AAPL</span><span>MSFT</span><span>GOOGL</span><span>AMZN</span><span>TSLA</span><span>NVDA</span><span>META</span>
+        </div>
+      </div>
+
+      <div class="bourse-panel reveal">
+        <form id="analyzeForm" class="bourse-form">
+          <div class="field">
+            <label for="userName">Ton prénom</label>
+            <input type="text" id="userName" placeholder="ex: Diane" required>
+          </div>
+          <div class="field">
+            <label for="ticker">Ticker de l'action</label>
+            <input type="text" id="ticker" placeholder="ex: AAPL, MSFT, TSLA" required>
+          </div>
+          <div class="field">
+            <label for="period">Période analysée</label>
+            <select id="period">
+              <option value="22">1 mois</option>
+              <option value="66" selected>3 mois</option>
+              <option value="130">6 mois</option>
+              <option value="252">1 an</option>
+            </select>
+          </div>
+          <div class="field field--key">
+            <label for="apiKey">Clé API Twelve Data
+              <a href="https://twelvedata.com/apikey" target="_blank" class="key-help">obtenir une clé gratuite <i class="fas fa-external-link-alt"></i></a>
+            </label>
+            <input type="password" id="apiKey" placeholder="Colle ta clé API ici" required>
+            <small class="key-note">Ta clé n'est jamais envoyée nulle part ailleurs qu'à l'API Twelve Data, directement depuis ton navigateur.</small>
+          </div>
+          <button type="submit" class="analyze-btn">Analyser <i class="fas fa-chart-line"></i></button>
+        </form>
+      </div>
+
+      <div id="loadingState" class="state-box hidden">
+        <div class="spinner"></div>
+        <p>Récupération des données de marché...</p>
+      </div>
+
+      <div id="errorState" class="state-box error-box hidden">
+        <i class="fas fa-triangle-exclamation"></i>
+        <p id="errorMessage">Une erreur est survenue.</p>
+      </div>
+
+      <div id="results" class="results hidden">
+        <h3 id="greeting" class="greeting"></h3>
+        <div class="price-row">
+          <div class="price-current">
+            <span id="priceValue" class="price-value"></span>
+            <span id="priceChange" class="price-change"></span>
+          </div>
+          <span id="tickerName" class="ticker-name"></span>
+        </div>
+        <div class="chart-card">
+          <canvas id="priceChart" height="110"></canvas>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Rendement sur la période</span>
+            <span id="statTotalReturn" class="stat-value"></span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Rendement moyen quotidien</span>
+            <span id="statAvgReturn" class="stat-value"></span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Volatilité annualisée</span>
+            <span id="statVolatility" class="stat-value"></span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Plus haut / Plus bas</span>
+            <span id="statMinMax" class="stat-value"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="logo">folio<b>.</b></span>
+      <span class="footer-note">Diane Tchuisseu — Data Engineer</span>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/diane-tchuisseu/" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+  <script>
+    // ---------- Typing effect ----------
+    var typingEffect = new Typed(".multiText", {
+      strings: ["Diane Tchuisseu"],
+      loop: true,
+      typeSpeed: 100,
+      backSpeed: 80,
+      backDelay: 1500
+    });
+
+    // ---------- Scroll reveal ----------
+    document.addEventListener("DOMContentLoaded", () => {
+      const items = document.querySelectorAll(".reveal");
+      if (!items.length) return;
+      if (!("IntersectionObserver" in window)) {
+        items.forEach(el => el.classList.add("is-visible"));
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      items.forEach(el => observer.observe(el));
+    });
+
+    // ---------- Analyse Boursière Quantitative ----------
+    // Utilise l'API gratuite Twelve Data (https://twelvedata.com) directement depuis le navigateur.
+    const form = document.getElementById("analyzeForm");
+    const loadingState = document.getElementById("loadingState");
+    const errorState = document.getElementById("errorState");
+    const errorMessage = document.getElementById("errorMessage");
+    const results = document.getElementById("results");
+    let priceChartInstance = null;
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("userName").value.trim();
+      const ticker = document.getElementById("ticker").value.trim().toUpperCase();
+      const period = document.getElementById("period").value;
+      const apiKey = document.getElementById("apiKey").value.trim();
+      if (!name || !ticker || !apiKey) return;
+
+      showLoading();
+      try {
+        const [quote, series] = await Promise.all([
+          fetchQuote(ticker, apiKey),
+          fetchTimeSeries(ticker, apiKey, period)
+        ]);
+        const stats = computeStats(series);
+        renderResults({ name, ticker, quote, series, stats });
+      } catch (err) {
+        showError(err.message || "Impossible de récupérer les données. Vérifie le ticker et ta clé API.");
+      }
+    });
+
+    async function fetchQuote(ticker, apiKey) {
+      const url = `https://api.twelvedata.com/quote?symbol=${encodeURIComponent(ticker)}&apikey=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      if (data.status === "error" || data.code) {
+        throw new Error(data.message || "Ticker introuvable ou clé API invalide.");
+      }
+      return data;
+    }
+
+    async function fetchTimeSeries(ticker, apiKey, outputsize) {
+      const url = `https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(ticker)}&interval=1day&outputsize=${outputsize}&apikey=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      if (data.status === "error" || !data.values) {
+        throw new Error(data.message || "Impossible de récupérer l'historique des prix.");
+      }
+      return data.values.slice().reverse().map(v => ({
+        date: v.datetime,
+        close: parseFloat(v.close),
+        high: parseFloat(v.high),
+        low: parseFloat(v.low)
+      }));
+    }
+
+    function computeStats(series) {
+      const closes = series.map(v => v.close);
+      const first = closes[0];
+      const last = closes[closes.length - 1];
+      const dailyReturns = [];
+      for (let i = 1; i < closes.length; i++) {
+        dailyReturns.push((closes[i] - closes[i - 1]) / closes[i - 1]);
+      }
+      const avgDailyReturn = dailyReturns.reduce((a, b) => a + b, 0) / dailyReturns.length;
+      const variance = dailyReturns.reduce((sum, r) => sum + Math.pow(r - avgDailyReturn, 2), 0) / dailyReturns.length;
+      const dailyVolatility = Math.sqrt(variance);
+      const annualizedVolatility = dailyVolatility * Math.sqrt(252);
+      const totalReturn = (last - first) / first;
+      let maxPoint = series[0];
+      let minPoint = series[0];
+      series.forEach(v => {
+        if (v.high > maxPoint.high) maxPoint = v;
+        if (v.low < minPoint.low) minPoint = v;
+      });
+      return { totalReturn, avgDailyReturn, annualizedVolatility, maxPoint, minPoint };
+    }
+
+    function renderResults({ name, ticker, quote, series, stats }) {
+      document.getElementById("greeting").textContent = `Bonjour ${name}, voici l'analyse de ${ticker}`;
+      const price = parseFloat(quote.close);
+      const change = parseFloat(quote.percent_change);
+      const priceValueEl = document.getElementById("priceValue");
+      const priceChangeEl = document.getElementById("priceChange");
+      priceValueEl.textContent = formatCurrency(price);
+      priceChangeEl.textContent = `${change >= 0 ? "+" : ""}${change.toFixed(2)}% aujourd'hui`;
+      priceChangeEl.className = "price-change " + (change >= 0 ? "positive" : "negative");
+      document.getElementById("tickerName").textContent = quote.name ? `${quote.name} (${quote.symbol})` : quote.symbol;
+      document.getElementById("statTotalReturn").textContent = formatPercent(stats.totalReturn);
+      document.getElementById("statTotalReturn").style.color = stats.totalReturn >= 0 ? "#34d399" : "#fb7185";
+      document.getElementById("statAvgReturn").textContent = formatPercent(stats.avgDailyReturn);
+      document.getElementById("statVolatility").textContent = formatPercent(stats.annualizedVolatility);
+      document.getElementById("statMinMax").textContent = `${formatCurrency(stats.maxPoint.high)} / ${formatCurrency(stats.minPoint.low)}`;
+      renderChart(series, ticker);
+      loadingState.classList.add("hidden");
+      errorState.classList.add("hidden");
+      results.classList.remove("hidden");
+    }
+
+    function renderChart(series, ticker) {
+      const ctx = document.getElementById("priceChart").getContext("2d");
+      const labels = series.map(v => v.date);
+      const data = series.map(v => v.close);
+      if (priceChartInstance) priceChartInstance.destroy();
+      priceChartInstance = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels,
+          datasets: [{
+            label: `Cours de clôture — ${ticker}`,
+            data,
+            borderColor: "#2dd4bf",
+            backgroundColor: "rgba(139, 92, 246, 0.12)",
+            borderWidth: 2,
+            pointRadius: 0,
+            fill: true,
+            tension: 0.25
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { maxTicksLimit: 8, color: "#9497b5", font: { family: "'JetBrains Mono', monospace", size: 10 } }, grid: { display: false } },
+            y: { ticks: { color: "#9497b5", font: { family: "'JetBrains Mono', monospace", size: 10 } }, grid: { color: "rgba(241, 240, 247, 0.06)" } }
+          }
+        }
+      });
+    }
+
+    function formatCurrency(value) {
+      return new Intl.NumberFormat("fr-FR", { style: "currency", currency: "USD" }).format(value);
+    }
+    function formatPercent(value) {
+      const pct = value * 100;
+      return `${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%`;
+    }
+    function showLoading() {
+      errorState.classList.add("hidden");
+      results.classList.add("hidden");
+      loadingState.classList.remove("hidden");
+    }
+    function showError(message) {
+      loadingState.classList.add("hidden");
+      results.classList.add("hidden");
+      errorMessage.textContent = message;
+      errorState.classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
