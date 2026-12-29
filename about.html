@@ -261,6 +261,7 @@ h1 .multiText { color: var(--violet); background: linear-gradient(90deg, var(--v
     .bourse-form { grid-template-columns: 1fr; }
     .bourse-panel, .results { padding: 24px; }
 }
+.project-links { display: flex; flex-wrap: wrap; gap: 16px; }
 </style>
 </head>
 
@@ -270,7 +271,6 @@ h1 .multiText { color: var(--violet); background: linear-gradient(90deg, var(--v
   <nav>
     <a href="#home" class="logo">folio<b>.</b></a>
     <ul class="navItems">
-      <li><a href="#home">home</a></li>
       <li><a href="#about">about</a></li>
       <li><a href="#skills">skills</a></li>
       <li><a href="#projects">projets</a></li>
@@ -373,7 +373,7 @@ h1 .multiText { color: var(--violet); background: linear-gradient(90deg, var(--v
       <div class="timeline">
         <div class="timeline-event reveal">
           <div class="text-box">
-            <small>Novembre 2023 - Maintenant</small>
+            <small>Novembre 2023 - Mai 2026</small>
             <h2>Consultant Technique Java</h2>
             <h3>Inetum</h3>
             <p>Développement et maintenance d'applications JAVA pour des clients divers, garantissant des solutions fiables et performantes.</p>
@@ -422,39 +422,81 @@ h1 .multiText { color: var(--violet); background: linear-gradient(90deg, var(--v
       <p class="projects-intro">Une sélection de projets sur lesquels j'ai travaillé, entre ingénierie de données et outils interactifs.</p>
 
       <div class="projects-grid">
-        <a class="project-card reveal" href="#bourse">
+        <!-- Projet 1 : Analyse boursière (réel, page fonctionnelle) -->
+        <div class="project-card">
           <div class="project-icon"><i class="fas fa-chart-line"></i></div>
           <div class="project-body">
             <h3>Analyse Boursière Quantitative</h3>
             <p>Outil interactif qui interroge une vraie API de marché pour afficher le cours, le graphique historique et des indicateurs quantitatifs (rendement, volatilité) d'une action.</p>
             <div class="project-tags">
-              <span>JavaScript</span><span>API REST</span><span>Chart.js</span><span>Data Viz</span>
+              <span>JavaScript</span>
+              <span>API REST</span>
+              <span>Chart.js</span>
+              <span>Data Viz</span>
             </div>
           </div>
-          <span class="project-cta">Voir le projet <i class="fas fa-arrow-right"></i></span>
-        </a>
+          <span class="project-links"><a class="project-cta" href="#bourse">Voir la démo <i class="fas fa-arrow-right"></i></a><a class="project-cta" href="https://github.com/patrondiane/Portfolio" target="_blank" rel="noopener noreferrer">Code source <i class="fas fa-arrow-right"></i></a></span>
+        </div>
 
-        <a class="project-card project-card--placeholder reveal" href="#">
-          <span class="placeholder-badge">à venir</span>
-          <div class="project-icon"><i class="fas fa-database"></i></div>
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-pills"></i></div>
           <div class="project-body">
-            <h3>Pipeline de Données ETL</h3>
-            <p>Remplace ce texte par la description de ton projet : contexte, ce que tu as construit, les résultats obtenus.</p>
-            <div class="project-tags"><span>Python</span><span>BigQuery</span><span>Airflow</span></div>
+            <h3>Vérif Médicament</h3>
+            <p>Application web installable qui indique si un médicament est toujours commercialisé en France, par recherche ou scan du code-barres.</p>
+            <div class="project-tags"><span>Node.js</span><span>Express</span><span>MongoDB</span></div>
           </div>
-          <span class="project-cta">Voir le projet <i class="fas fa-arrow-right"></i></span>
-        </a>
+          <div class="project-links"><a class="project-cta" href="https://med-6qxm.onrender.com" target="_blank" rel="noopener noreferrer">Voir le site <i class="fas fa-arrow-right"></i></a><a class="project-cta" href="https://github.com/patrondiane/MED" target="_blank" rel="noopener noreferrer">Code source <i class="fas fa-arrow-right"></i></a></div>
+        </div>
 
-        <a class="project-card project-card--placeholder reveal" href="#">
-          <span class="placeholder-badge">à venir</span>
-          <div class="project-icon"><i class="fas fa-chart-pie"></i></div>
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-hospital"></i></div>
           <div class="project-body">
-            <h3>Dashboard Analytics</h3>
-            <p>Remplace ce texte par la description de ton projet : contexte, ce que tu as construit, les résultats obtenus.</p>
-            <div class="project-tags"><span>Looker</span><span>SQL</span><span>Dataform</span></div>
+            <h3>Clinique Nova</h3>
+            <p>Application de gestion clinique et d'hémodialyse (prototype de démonstration avec des données fictives).</p>
+            <div class="project-tags"><span>React</span><span>TypeScript</span><span>FastAPI</span></div>
           </div>
-          <span class="project-cta">Voir le projet <i class="fas fa-arrow-right"></i></span>
-        </a>
+          <div class="project-links"><a class="project-cta" href="https://clinique-nova.netlify.app" target="_blank" rel="noopener noreferrer">Voir le site <i class="fas fa-arrow-right"></i></a><a class="project-cta" href="https://github.com/patrondiane/clinique-nova" target="_blank" rel="noopener noreferrer">Code source <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-briefcase"></i></div>
+          <div class="project-body">
+            <h3>Talentyah</h3>
+            <p>Site d'un cabinet de recrutement et d'accompagnement de carrière en Afrique et à l'international.</p>
+            <div class="project-tags"><span>JavaScript</span><span>Node.js</span><span>Turso</span><span>Cloudinary</span></div>
+          </div>
+          <div class="project-links"><a class="project-cta" href="https://talentyah.com" target="_blank" rel="noopener noreferrer">Voir le site <i class="fas fa-arrow-right"></i></a><a class="project-cta" href="https://github.com/patrondiane/talentyah-website" target="_blank" rel="noopener noreferrer">Code source <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-book-open"></i></div>
+          <div class="project-body">
+            <h3>Parole &amp; Paix</h3>
+            <p>Chatbot biblique qui propose des versets adaptés à l'émotion exprimée.</p>
+            <div class="project-tags"><span>Python</span><span>Streamlit</span><span>JavaScript</span></div>
+          </div>
+          <div class="project-links"><a class="project-cta" href="https://github.com/patrondiane/bible-chatbot" target="_blank" rel="noopener noreferrer">Code source <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-shopping-bag"></i></div>
+          <div class="project-body">
+            <h3>AsuzaBoutiques</h3>
+            <p>Vitrine de boutique de mode avec fiches produits, panier et page d'administration.</p>
+            <div class="project-tags"><span>HTML</span><span>Tailwind CSS</span><span>JavaScript</span></div>
+          </div>
+          <div class="project-links"><a class="project-cta" href="https://github.com/patrondiane/MonApp" target="_blank" rel="noopener noreferrer">Code source <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-coins"></i></div>
+          <div class="project-body">
+            <h3>Convertisseur de devises</h3>
+            <p>Petite application web de conversion de monnaies.</p>
+            <div class="project-tags"><span>Vue.js</span></div>
+          </div>
+          <div class="project-links"><a class="project-cta" href="https://github.com/patrondiane/VueJs" target="_blank" rel="noopener noreferrer">Code source <i class="fas fa-arrow-right"></i></a></div>
+        </div>
       </div>
     </div>
   </section>
