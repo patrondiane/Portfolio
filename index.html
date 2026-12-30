@@ -1,99 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
-  <link rel="stylesheet" type="text/css" href="style.css">
-  <title>Personal Portfolio Website With Typing Effect</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diane Tchuisseu · Analytics Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="stylesheet" href="site.css">
 </head>
-
 <body>
-  <div class="container">
-    <div class="orb-field"><span class="orb orb-violet"></span><span class="orb orb-cyan"></span></div>
-
-    <nav>
-      <a href="index.html" class="logo">folio<b>.</b></a>
-      <ul class="navItems">
-        <li><a href="about.html">about</a></li>
-        <li><a href="skills.html">skills</a></li>
-        <li><a href="projects.html">projets</a></li>
-        <li><a href="#">blog</a></li>
-      </ul>
-      <div class="links">
-        <a href="https://www.linkedin.com/in/diane-tchuisseu/" target="_blank"><i class="fab fa-linkedin"></i></a>
-        <a href="#"><i class="fab fa-instagram"></i></a>
-        <a href="#"><i class="fab fa-twitter"></i></a>
-      </div>
-    </nav>
-
-    <div class="wrapper">
-      <div class="cols cols0">
-        <span class="topline">Available for work</span>
-        <h1>I am <span class="multiText"></span></h1>
-        <p>Data engineer — building pipelines that turn raw data into decisions.</p>
-        
-        <div class="btns">
-          <a href="CV_Diane_Tchuisseu_Data_BI.pdf" target="_blank"><button>download CV</button></a>
-          <a href="mailto:diane.tchuisseu@yahoo.com"><button>me contacter</button></a>
-        </div>
-      </div>
-      <div class="cols cols1">
-        <div class="imgbox">
-          <img src="images/tchuisseu.png" alt="Diane Tchuisseu">
-        </div>
-      </div>
-    </div>
-
-    <div class="focus-section">
-      <span class="focus-eyebrow reveal">Ce que je fais</span>
-      <h2 class="focus-heading reveal">De la donnée brute aux décisions, en passant par des pipelines fiables.</h2>
+<div class="orb-field"><span class="orb orb-violet"></span><span class="orb orb-cyan"></span></div>
+<nav><a href="index.html" class="logo">folio<b>.</b></a><ul class="navItems"><li><a href="index.html" class=active>Accueil</a></li><li><a href="about.html">À propos</a></li><li><a href="skills.html">Parcours</a></li><li><a href="projects.html">Projets</a></li></ul><div class="links"><a href="https://www.linkedin.com/in/diane-tchuisseu/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="https://github.com/patrondiane" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a><a href="mailto:diane.tchuisseu@yahoo.com" aria-label="E-mail"><i class="fas fa-envelope"></i></a></div></nav>
+<main class="page">
+<div class="wrapper">
+<div class="cols cols0"><span class="topline">Ouverte aux opportunités</span>
+<h1>Je suis <span>Diane Tchuisseu</span></h1>
+<p>Analytics Engineer · Data, BI et automatisation</p>
+<div class="btns"><a href="CV_Diane_Tchuisseu_Data_BI.pdf" target="_blank" class="btn btn-primary">Télécharger mon CV</a><a href="mailto:diane.tchuisseu@yahoo.com" class="btn btn-outline">Me contacter</a></div></div>
+<div class="cols cols1"><div class="imgbox"><img src="images/tchuisseu.png" alt="Diane Tchuisseu"></div></div>
+</div>
+<div class="focus-section">
+      <span class="focus-eyebrow">Ce que je fais</span>
+      <h2 class="focus-heading">De la donnée brute aux décisions, en passant par des pipelines fiables.</h2>
       <div class="focus-grid">
-        <div class="focus-card reveal">
+        <div class="focus-card">
           <i class="fas fa-diagram-project"></i>
           <h3>Pipelines de données</h3>
           <p>Conception et maintenance de flux ETL robustes, du scripting Bash aux orchestrateurs.</p>
         </div>
-        <div class="focus-card reveal">
+        <div class="focus-card">
           <i class="fas fa-chart-line"></i>
           <h3>Analytics & Insights</h3>
           <p>Modélisation de données et restitution via des outils comme BigQuery ou Looker.</p>
         </div>
-        <div class="focus-card reveal">
+        <div class="focus-card">
           <i class="fas fa-code"></i>
           <h3>Développement</h3>
           <p>Java, JavaScript et automatisation pour construire des solutions fiables de bout en bout.</p>
         </div>
       </div>
     </div>
-
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <span class="logo">folio<b>.</b></span>
-        <span class="footer-note">Diane Tchuisseu — Data Engineer</span>
-        <div class="links">
-          <a href="https://www.linkedin.com/in/diane-tchuisseu/" target="_blank"><i class="fab fa-linkedin"></i></a>
-          <a href="#"><i class="fab fa-instagram"></i></a>
-          <a href="#"><i class="fab fa-twitter"></i></a>
-        </div>
-      </div>
-    </footer>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-  <script>
-    var typingEffect = new Typed(".multiText", {
-      strings: ["Diane Tchuisseu"],
-      loop: true,
-      typeSpeed: 100,
-      backSpeed: 80,
-      backDelay: 1500
-    })
-  </script>
-  <script src="site.js"></script>
+</main>
+<footer class="site-footer"><div class="footer-inner"><span class="logo">folio<b>.</b></span><span class="footer-note">Diane Tchuisseu · <a href="mailto:diane.tchuisseu@yahoo.com">diane.tchuisseu@yahoo.com</a></span><div class="links"><a href="https://www.linkedin.com/in/diane-tchuisseu/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="https://github.com/patrondiane" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a><a href="mailto:diane.tchuisseu@yahoo.com" aria-label="E-mail"><i class="fas fa-envelope"></i></a></div></div></footer>
 </body>
-
 </html>

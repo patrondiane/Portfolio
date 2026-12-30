@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Observatoire des médicaments · Diane Tchuisseu</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="orb-field"><span class="orb orb-violet"></span><span class="orb orb-cyan"></span></div>
+<nav><a href="index.html" class="logo">folio<b>.</b></a><ul class="navItems"><li><a href="index.html">Accueil</a></li><li><a href="about.html">À propos</a></li><li><a href="skills.html">Parcours</a></li><li><a href="projects.html">Projets</a></li></ul><div class="links"><a href="https://www.linkedin.com/in/diane-tchuisseu/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="https://github.com/patrondiane" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a><a href="mailto:diane.tchuisseu@yahoo.com" aria-label="E-mail"><i class="fas fa-envelope"></i></a></div></nav>
+<main class="page">
+<div class="projects-wrapper"><span class="topline">Projet data</span><h2 class="projects-title">Observatoire des médicaments</h2>
+<p class="projects-intro">Source : <a href="https://base-donnees-publique.medicaments.gouv.fr" target="_blank" rel="noopener">Base de données publique des médicaments</a>. <span id="date"></span></p>
+<p id="msg">Chargement des données…</p><div class="kpis" id="kpis"></div><div id="charts"></div></div>
+<script>
+const fr=n=>n.toLocaleString('fr-FR');
+const el=(t,txt,c)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e};
+fetch('data/medicaments.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+ msg.remove(); date.textContent='Données extraites le '+new Date(d.genere_le).toLocaleDateString('fr-FR')+'.';
+ [['Spécialités',d.total],['Commercialisées',d.commercialisees],['Sous surveillance renforcée',d.surveillance],['Lignes rejetées au contrôle',d.rejets]].forEach(([l,v])=>{const k=el('div',null,'kpi');k.append(el('b',fr(v)),el('span',l));kpis.append(k)});
+ [['État de commercialisation',d.etats],['10 formes les plus fréquentes',d.formes],['10 premiers titulaires',d.titulaires],['Autorisations par année',d.annees]].forEach(([t,rows])=>{
+  charts.append(el('h3',t));const max=Math.max(...rows.map(r=>r[1]));
+  rows.forEach(([l,v])=>{const b=el('div',null,'bar'),i=el('i');i.style.width=100*v/max+'%';const w=el('span');w.append(i);b.append(el('span',l),w,el('span',fr(v)));charts.append(b)})})
+}).catch(()=>msg.textContent='Les données ne sont pas encore disponibles.');
+</script>
+</main>
+<footer class="site-footer"><div class="footer-inner"><span class="logo">folio<b>.</b></span><span class="footer-note">Diane Tchuisseu · <a href="mailto:diane.tchuisseu@yahoo.com">diane.tchuisseu@yahoo.com</a></span><div class="links"><a href="https://www.linkedin.com/in/diane-tchuisseu/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="https://github.com/patrondiane" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a><a href="mailto:diane.tchuisseu@yahoo.com" aria-label="E-mail"><i class="fas fa-envelope"></i></a></div></div></footer>
+</body>
+</html>
