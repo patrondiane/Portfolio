@@ -7,6 +7,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 <link rel="stylesheet" href="site.css">
+<style>
+h1 #nom{display:block;width:fit-content;white-space:nowrap}
+h1 #nom::after{content:'|';-webkit-text-fill-color:var(--cyan);margin-left:4px}
+h1{font-size:clamp(2.1em,6vw,4.2em)}
+</style>
 </head>
 <body>
 <div class="orb-field"><span class="orb orb-violet"></span><span class="orb orb-cyan"></span></div>
@@ -14,7 +19,7 @@
 <main class="page">
 <div class="wrapper">
 <div class="cols cols0"><span class="topline">Ouverte aux opportunités</span>
-<h1>Je suis <span>Diane Tchuisseu</span></h1>
+<h1 aria-label="Je suis Diane Tchuisseu">Je suis <span id="nom">Diane Tchuisseu</span></h1>
 <p>Analytics Engineer · Data, BI et automatisation</p>
 <div class="btns"><a href="CV_Diane_Tchuisseu_Data_BI.pdf" target="_blank" class="btn btn-primary">Télécharger mon CV</a><a href="mailto:diane.tchuisseu@yahoo.com" class="btn btn-outline">Me contacter</a></div></div>
 <div class="cols cols1"><div class="imgbox"><img src="images/tchuisseu.png" alt="Diane Tchuisseu"></div></div>
@@ -42,5 +47,20 @@
     </div>
 </main>
 <footer class="site-footer"><div class="footer-inner"><span class="logo">folio<b>.</b></span><span class="footer-note">Diane Tchuisseu · <a href="mailto:diane.tchuisseu@yahoo.com">diane.tchuisseu@yahoo.com</a></span><div class="links"><a href="https://www.linkedin.com/in/diane-tchuisseu/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="https://github.com/patrondiane" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a><a href="mailto:diane.tchuisseu@yahoo.com" aria-label="E-mail"><i class="fas fa-envelope"></i></a></div></div></footer>
+<script>
+(() => {
+  const el = document.getElementById('nom'), nom = el.textContent;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let i = 0, sens = 1;
+  (function ecrire() {
+    el.textContent = nom.slice(0, i) || '\u00a0';
+    let attente = sens > 0 ? 110 : 60;
+    if (i === nom.length) { sens = -1; attente = 2000; }
+    else if (i === 0) { sens = 1; attente = 400; }
+    i += sens;
+    setTimeout(ecrire, attente);
+  })();
+})();
+</script>
 </body>
 </html>
